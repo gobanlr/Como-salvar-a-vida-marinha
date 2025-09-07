@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barcos que Perturbam o Oceano</title>
+  <link rel="stylesheet" href="barco.css">
+</head>
+<style>
+   .barcos-impacto {
+  padding: 3rem 1rem;
+  background-color: #f0f8ff;
+  text-align: center;
+}
+
+.barcos-impacto h3 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1a2e66;
+}
+
+.barcos-impacto p {
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.barcos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.barco-box {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.barco-box:hover {
+  transform: translateY(-5px);
+}
+
+.barco-box img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.barco-box h4 {
+  margin: 1rem;
+  color: #1a2e66;
+  font-size: 1.2rem;
+}
+
+.barco-box p {
+  margin: 0 1rem 1rem;
+  font-size: 0.95rem;
+  color: #333;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #e6f4f9;
+  color: #033e6b;
+  line-height: 1.6;
+}
+
+header {
+  background-color: #012d4a;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+main {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.barco {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  background-color: #ffffff;
+  padding: 1rem;
+  border-left: 8px solid #ff4444;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+}
+
+.barco img {
+  width: 300px;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.barco div {
+  flex: 1;
+  min-width: 250px;
+}
+
+.barco h2 {
+  margin-bottom: 0.5rem;
+  color: #012d4a;
+}
+
+.conclusao {
+  background-color: #ffffff;
+  border-left: 8px solid #28a745;
+  padding: 1.5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+footer {
+  background-color: #012d4a;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+}
+
+
+@media (max-width: 700px) {
+  .barco {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .barco img {
+    width: 100%;
+  }
+}
+</style>
+<body>
+  <header>
+    <h1>Ações humanas que Perturbam o Oceano</h1>
+    <p>Conhece os tipos de embarcações que causam danos ao ambiente marinho.</p>
+  </header>
+  
+  <a href="../Pap/index.html" style="display:inline-block; margin-top:1rem; background:#285ba7; color:white; padding:0.5rem 1rem; text-decoration:none; border-radius:5px;">Voltar</a>
+
+  <section class="barcos-impacto" id="barcos">
+    <h3>Alguns exemplos</h3>
+    <p>Algumas embarcações causam sérios impactos ambientais, afetando diretamente a vida marinha.</p>
+
+    <div class="barcos-grid">
+    
+
+<div class="barco-box">
+  <img src="imagem/pesca.jpg" alt="Barco de Pesca">
+  <h4>Barcos de Pesca</h4>
+  <p>Responsáveis por capturas excessivas e danos a habitats marinhos, como recifes de coral e leitos oceânicos, especialmente quando usam redes de arrasto.</p>
+</div>
+
+
+      <div class="barco-box">
+        <img src="imagem/minerada em off.jpg" alt="Barco de Mineração Submarina">
+        <h4>Barcos de Mineração Submarina</h4>
+        <p>Exploram os fundos oceânicos em busca de minerais, destruindo habitats bentónicos e libertando sedimentos tóxicos.</p>
+      </div>
+
+      <div class="barco-box">
+        <img src="imagem/petroleiro.jpg" alt="Petroleiras">
+        <h4>Petroleiras</h4>
+        <p>Usam sonares e realizam testes que desorientam espécies marinhas sensíveis ao som.</p>
+      </div>
+
+      
+      <div class="barco-box">
+        <img src="imagem/Petroleiros.jpg" alt="Petroleiro">
+        <h4>Petroleiros</h4>
+        <p>Transportam petróleo em grandes quantidades. Em caso de acidente, provocam derrames tóxicos devastadores.</p>
+      </div>
+
+      <div class="barco-box">
+        <img src="imagem/Porta-Contentores.jpg" alt="Navio Porta-contentores">
+        <h4>Navios Porta-Contentores</h4>
+        <p>Geram ruído subaquático e podem colidir com animais como baleias, além de poluir com resíduos.</p>
+      </div>
+
+      <div class="barco-box">
+        <img src="imagem/cruzeiro.jpg" alt="Navio de Cruzeiro">
+        <h4>Navios de Cruzeiro</h4>
+        <p>Geram grandes quantidades de lixo, despejam águas residuais e emitem gases poluentes.</p>
+      </div>
+
+      <div class="barco-box">
+        <img src="imagem/Barcos de Pesca Industrial.jpg" alt="Barco de Pesca Industrial">
+        <h4>Barcos de Pesca Industrial</h4>
+        <p>Utilizam redes de arrasto que destroem fundos marinhos e causam pesca excessiva.</p>
+      </div>
+
+      <div class="barco-box">
+        <img src="imagem/unnamed.png" alt="Navio Militar">
+        <h4>Navios Militares</h4>
+        <p>Usam sonares e realizam testes que desorientam espécies marinhas sensíveis ao som.</p>
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oceanos em Perigo</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const counters = document.querySelectorAll('.stat-box strong');
+      counters.forEach(counter => {
+        const original = counter.textContent;
+        const num = parseFloat(original.replace(/[^\d.]/g, ''));
+        let current = 0;
+        const increment = num / 100;
+        const isPercent = original.includes('%');
+        const isMillion = original.includes('milhões');
+        const isDegree = original.includes('°');
+
+        function update() {
+          current += increment;
+          if (current < num) {
+            counter.textContent = isMillion ? current.toFixed(1) + " milhões" :
+              isPercent ? current.toFixed(0) + "%" :
+                isDegree ? current.toFixed(1) + "°C" :
+                  current.toFixed(1);
+            requestAnimationFrame(update);
+          } else {
+            counter.textContent = original;
+          }
+        }
+
+        update();
+      });
+    });
+  </script>
+
+  <header>
+  <div class="container" style="width: 100%; padding: 0.5rem; display: flex; justify-content: space-between; align-items: center;">
+    <div style="display: flex; align-items: center;">
+      <img src="imagem/image-removebg-preview.png" alt="Oceanos" height="50">
+      <h1 style="margin-left: 0.25rem;">Oceanos em Perigo</h1>
+    </div>
+    <nav style="margin-right: 0.5rem;">
+      <a href="../Pap/jogo.html">Jogo interativo</a>
+      <a href="../Pap/Barcos que Perturbam o Oceano.html">Barcos</a>
+      <a href="../Pap/Curiosidade.html">Curiosidades</a>
+      <a href="../Pap/galeriamultimidia.html">cumonidade</a>
+      <a href="../login.html">login</a>
+    </nav>
+  </div>
+</header>
+
+
+
+  <section class="hero">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://cdn.pixabay.com/video/2024/03/18/204565-924698132_large.mp4" type="video/mp4" />
+      Seu navegador não suporta vídeo HTML5.
+    </video>
+
+    <div class="hero-content">
+      <h2>Os Nossos Oceanos Precisam de Ajuda</h2>
+      <p>A vida marinha está em crise. Todos os anos, milhões de espécies marinhas desaparecem devido à ação humana. É
+        tempo de agir antes que seja tarde demais.</p>
+      <div class="buttons">
+        <a href="https://orca.org.uk/shop/donate?campaignid=22673832166&adgroupid=&keyword=&device=c&gad_source=1&gad_campaignid=22664088477&gbraid=0AAAAADKnpAY4nPkbeTxj56Xe-uUyQUZkB&gclid=CjwKCAjw7MLDBhAuEiwAIeXGIV_fCKcoQhRkOzaRP8yZQLWzILBbP6Oj0eRCWmzYz3jASiSjNUuDhRoC9-UQAvD_BwE" class="btn primary"> Descobre Como Ajudar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <h3>Situação Atual dos Oceanos</h3>
+    <p>Os números são alarmantes e mostram a urgência da situação</p>
+    <div class="stat-grid">
+      <div class="stat-box red">
+
+        <strong>90%</strong>
+        <p>Espécies em risco</p>
+      </div>
+      <div class="stat-box orange">
+
+        <strong>1.1°C</strong>
+        <p>Temperatura a subir</p>
+      </div>
+      <div class="stat-box purple">
+
+        <strong>8 milhões</strong>
+        <p>Toneladas de plástico</p>
+      </div>
+      <div class="stat-box blue">
+
+        <strong>30%</strong>
+        <p>Oxigênio perdido</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ameacas" class="ameacas">
+    <h3>Ameaças aos Oceanos</h3>
+    <p>Conheça as principais ameaças que impactam nossos ecossistemas marinhos</p>
+    <div class="ameaças-grid">
+      <div class="ameaca-box red">
+        
+        <h4>Pesca predatória</h4>
+        <p>A sobrepesca reduz drasticamente as populações de peixes e desequilibra a cadeia alimentar.</p>
+      </div>
+      <div class="ameaca-box orange">
+        
+        <h4>Poluição por petróleo</h4>
+        <p>Vazamentos e derramamentos afetam a vida marinha e a qualidade da água.</p>
+      </div>
+      <div class="ameaca-box blue">
+       
+        <h4>Aquecimento global</h4>
+        <p>O aumento da temperatura dos oceanos causa o branqueamento de corais e altera habitats.</p>
+      </div>
+      <div class="ameaca-box purple">
+       
+        <h4>Plástico e microplásticos</h4>
+        <p>O lixo plástico afeta diversas espécies e contamina a cadeia alimentar.</p>
+      </div>
+      <div class="ameaca-box yellow">
+       
+        <h4>Acidificação</h4>
+        <p>A absorção de CO2 pela água do mar prejudica organismos calcários e altera o equilíbrio químico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="protecao">
+    <h3>Como Proteger os Oceanos</h3>
+    <p>Medidas práticas que você pode adotar para ajudar a conservar nossos oceanos</p>
+
+    <div class="protecao-grid">
+      <div class="coluna">
+        <h4>Reduzir o consumo</h4>
+        <div class="box-protecao">
+          <h5>Plástico descartável </h5>
+          <ul>
+            <li>Evite sacolas plásticas e use bolsas reutilizáveis.</li>
+            <li>Prefira produtos com menos embalagens.</li>
+            <li>Recicle corretamente sempre que possível.</li>
+          </ul>
+        </div>
+        <div class="box-protecao">
+          <h5>Energia </h5>
+          <ul>
+            <li>Reduza o uso de combustíveis fósseis.</li>
+            <li>Utilize energia renovável, como solar e eólica.</li>
+            <li>Economize energia em casa e no trabalho.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="coluna">
+        <h4>Proteção dos ecossistemas</h4>
+        <div class="box-protecao">
+          <h5>Áreas marinhas protegidas</h5>
+          <ul>
+            <li>Defenda e apoie a criação de reservas marinhas.</li>
+            <li>Participe de projetos de conservação locais.</li>
+            <li>Evite o uso de produtos que ameaçam corais e espécies.</li>
+          </ul>
+        </div>
+        <div class="box-protecao">
+          <h5>Consumo sustentável</h5>
+          <ul>
+            <li>Escolha peixes e frutos do mar certificados e sustentáveis.</li>
+            <li>Evite espécies ameaçadas de extinção.</li>
+            <li>Informe-se sobre práticas de pesca responsáveis.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<footer style="background-color: #1a2e66; color: white; padding: 2rem 1rem; text-align: center;">
+  <div style="max-width: 1000px; margin: auto;">
+    <h4 style="font-size: 1.5rem; margin-bottom: 1rem;">Juntos Podemos Fazer a Diferença</h4>
+    <p style="font-size: 1rem; margin-bottom: 1rem;">
+      Cada pequena ação conta. Ao mudar hábitos e espalhar consciência, contribuímos para a preservação dos nossos oceanos.
+    </p>
+    <p style="font-size: 0.9rem; margin-bottom: 1.5rem;">
+      Saiba mais em <a href="https://www.oceanconference.un.org/" target="_blank" style="color: #66ccff; text-decoration: underline;">Conferência da ONU sobre os Oceanos</a>
+    </p>
+
+    <p style="font-size: 0.8rem; color: #cccccc;">© 2025 Oceanos em Perigo. Projeto educativo para fins de tirar 20.</p>
+  </div>
+</footer>
+
+</body>
+</html>

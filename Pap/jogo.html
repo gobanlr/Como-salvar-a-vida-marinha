@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Limpa-Mar - Jogo de Pegar Lixo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(to bottom, #00bfff, #004466);
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    #game {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+    #collector {
+      width: 80px;
+      height: 60px;
+      background: url('https://cdn.discordapp.com/attachments/1299005097157853194/1411841378484486285/UAkuAAAAAElFTkSuQmCC.png?ex=68b61f3f&is=68b4cdbf&hm=4bf588dd805dfc888dc859e99d1238058dfd10e1c2de77aa32215dbeac00aecc&') no-repeat center;
+      background-size: contain;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      transition: left 0.1s ease;
+    }
+    .trash {
+      width: 70px;
+      height: 40px;
+      background: url('https://cdn.discordapp.com/attachments/1299005097157853194/1411842670795423916/image-removebg-preview_3.png?ex=68b62073&is=68b4cef3&hm=7dc537df69c08345366e0f534a092cbe39d21c731f7715722b95c5a4f4d4e75d&') no-repeat center;
+      background-size: contain;
+      position: absolute;
+      top: 0;
+    }
+    #score {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="game">
+    <div id="collector"></div>
+    <div id="score">Pontos: 0</div>
+  </div>
+
+  <audio id="catchSound" src="https://www.soundjay.com/button/sounds/button-3.mp3" preload="auto"></audio>
+  <audio id="missSound" src="https://www.soundjay.com/button/sounds/button-10.mp3" preload="auto"></audio>
+
+  <script>
+    const game = document.getElementById('game');
+    const collector = document.getElementById('collector');
+    const scoreDisplay = document.getElementById('score');
+    const catchSound = document.getElementById('catchSound');
+    const missSound = document.getElementById('missSound');
+
+    let score = 0;
+    let collectorX = window.innerWidth / 2 - 40;
+    const step = 40;
+
+    
+    document.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'a') {
+        collectorX = Math.max(0, collectorX - step);
+      } else if (e.key.toLowerCase() === 'd') {
+        collectorX = Math.min(window.innerWidth - 80, collectorX + step);
+      }
+      collector.style.left = `${collectorX}px`;
+    });
+
+   
+    function createTrash() {
+      const trash = document.createElement('div');
+      trash.classList.add('trash');
+      trash.style.left = Math.random() * (window.innerWidth - 40) + 'px';
+      game.appendChild(trash);
+
+      let top = 0;
+      const fallSpeed = 3 + Math.random() * 3;
+
+      const fall = setInterval(() => {
+        top += fallSpeed;
+        trash.style.top = top + 'px';
+
+        const trashRect = trash.getBoundingClientRect();
+        const collectorRect = collector.getBoundingClientRect();
+
+        const collided = (
+          trashRect.bottom >= collectorRect.top &&
+          trashRect.top <= collectorRect.bottom &&
+          trashRect.left < collectorRect.right &&
+          trashRect.right > collectorRect.left
+        );
+
+        if (collided) {
+          catchSound.currentTime = 0;
+          catchSound.play();
+          game.removeChild(trash);
+          clearInterval(fall);
+          score++;
+          scoreDisplay.textContent = 'Pontos: ' + score;
+        }
+
+        if (top > window.innerHeight) {
+          missSound.currentTime = 0;
+          missSound.play();
+          game.removeChild(trash);
+          clearInterval(fall);
+        }
+      }, 16);
+    }
+
+    setInterval(createTrash, 1000);
+  </script>
+</body>
+</html>

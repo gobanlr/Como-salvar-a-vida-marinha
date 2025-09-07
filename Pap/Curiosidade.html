@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <title>Curiosidades Marinhas</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      transition: background-color 0.4s, color 0.4s;
+    }
+
+    .curiosidades {
+      background: linear-gradient(to bottom, #c4f1f9, #e6fffa);
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .curiosidades h2 {
+      font-size: 2.8rem;
+      color: #00688B;
+      margin-bottom: 40px;
+      font-family: 'Trebuchet MS', sans-serif;
+    }
+
+    .curiosidades-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      padding: 25px 20px;
+      max-width: 280px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .card h3 {
+      color: #0077aa;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+      font-family: 'Verdana', sans-serif;
+    }
+
+    .card p {
+      color: #333;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    
+    button {
+      font-family: 'Segoe UI', sans-serif;
+      padding: 12px 22px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      position: fixed;
+      top: 20px;
+      z-index: 1000;
+    }
+
+    #btn-voltar {
+      left: 20px;
+      background: linear-gradient(135deg, #0077aa, #00c6ff);
+      color: white;
+    }
+
+    #btn-voltar:hover {
+      background: linear-gradient(135deg, #005f88, #00a2dd);
+      transform: scale(1.05);
+    }
+
+    #modo-btn {
+      right: 20px;
+      background: linear-gradient(135deg, #0077aa, #00c6ff);
+      color: white;
+    }
+
+    #modo-btn:hover {
+      background: linear-gradient(135deg, #005f88, #00a2dd);
+      transform: scale(1.05);
+    }
+
+    
+    body.modo-noite {
+      background-color: #121212;
+      color: #e0e0e0;
+    }
+
+    body.modo-noite .card {
+      background-color: #1e1e1e;
+      color: #e0e0e0;
+    }
+
+    body.modo-noite .card h3 {
+      color: #66d9ef;
+    }
+
+    body.modo-noite .curiosidades {
+      background: linear-gradient(to bottom, #1c1c1c, #2e2e2e);
+    }
+  </style>
+</head>
+<body>
+
+    <button id="btn-voltar"><a href="../Pap/index.html" id="btn-voltar" class="btn">Voltar</a></button>
+  <button id="modo-btn"> Modo Noite</button>
+
+  <section class="curiosidades">
+    <h2> Curiosidades Marinhas</h2>
+    <div class="curiosidades-container">
+
+      <div class="card">
+        <h3> Golfinhos têm nomes!</h3>
+        <p>Golfinhos identificam-se uns aos outros com sons únicos, como se fossem nomes próprios.</p>
+      </div>
+
+      <div class="card">
+        <h3> Águas-vivas imortais</h3>
+        <p>Algumas espécies de água-viva conseguem rejuvenescer e viver para sempre (em teoria)!</p>
+      </div>
+
+      <div class="card">
+        <h3> Polvos têm 3 corações</h3>
+        <p>Dois corações bombeiam sangue para as guelras, e o terceiro para o resto do corpo.</p>
+      </div>
+
+      <div class="card">
+        <h3> O som da baleia-azul</h3>
+        <p>O canto da baleia-azul pode ser ouvido a mais de 1.600 km! É o animal mais barulhento do planeta.</p>
+      </div>
+
+      <div class="card">
+        <h3> Ostras mudam de sexo</h3>
+        <p>Sabias que as ostras podem mudar de sexo várias vezes? Isso ajuda a equilibrar a população!</p>
+      </div>
+
+      <div class="card">
+        <h3> Tubarões nunca dormem totalmente</h3>
+        <p>Alguns tubarões precisam nadar para respirar, então descansam com partes do cérebro ativas.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+    const botao = document.getElementById('modo-btn');
+    botao.addEventListener('click', () => {
+      document.body.classList.toggle('modo-noite');
+      botao.textContent = document.body.classList.contains('modo-noite') ? ' Modo Dia' : ' Modo Noite';
+    });
+  </script>
+
+</body>
+</html>

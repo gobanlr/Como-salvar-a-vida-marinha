@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Galeria Multimídia — Oceanos em Perigo</title>
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#121b2e; --muted:#8fa3c7; --text:#e9f0ff; --accent:#3fb0ff; --accent-2:#22d3ee; --ok:#22c55e; --bad:#ef4444;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#0a1220 0%,#0a1526 60%,#08101f 100%);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial}
+    header{position:sticky;top:0;background:rgba(10,18,32,.85);backdrop-filter:saturate(160%) blur(8px);border-bottom:1px solid #1e2a44;z-index:50}
+    .wrap{max-width:1100px;margin:auto;padding:16px}
+    h1{font-size:clamp(1.3rem,3vw,2rem);margin:0 0 6px}
+    .sub{color:var(--muted);font-size:.95rem}
+
+    
+    .panel{display:grid;gap:16px;grid-template-columns:1.2fr .8fr}
+    @media (max-width:900px){.panel{grid-template-columns:1fr}}
+    .card{background:var(--panel);border:1px solid #1e2a44;border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+    .card h2{margin:0 0 10px;font-size:1.1rem}
+    label{display:block;font-size:.9rem;margin:10px 0 6px;color:#cdd8f3}
+    input,select,textarea{width:100%;padding:10px 12px;background:#0b1425;color:var(--text);border:1px solid #243355;border-radius:12px}
+    textarea{min-height:72px;resize:vertical}
+    .row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+    @media (max-width:600px){.row{grid-template-columns:1fr}}
+    .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+    button{padding:10px 14px;border-radius:12px;border:1px solid #23426a;background:linear-gradient(180deg,#153052,#0e2747);color:var(--text);cursor:pointer}
+    button.primary{border-color:#1f6bb0;background:linear-gradient(180deg,#1a73c6,#165da0)}
+    button.ghost{background:transparent}
+    .hint{font-size:.85rem;color:var(--muted)}
+
+    
+    .grid{display:grid;gap:16px;grid-template-columns:repeat(12,1fr)}
+    .item{grid-column:span 4;background:var(--panel);border:1px solid #1e2a44;border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+    @media (max-width:1024px){.item{grid-column:span 6}}
+    @media (max-width:640px){.item{grid-column:span 12}}
+    .media{position:relative;aspect-ratio:16/9;background:#0b1425}
+    .media img,.media video{width:100%;height:100%;object-fit:cover;display:block}
+    .badge{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);padding:6px 10px;border-radius:999px;border:1px solid #2c446b;font-size:.8rem}
+    .content{padding:14px 14px 6px}
+    .title{font-weight:700}
+    .credit{color:var(--muted);font-size:.85rem}
+    .toolbar{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid #1e2a44}
+    .btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;border:1px solid #29405f;padding:8px 12px;cursor:pointer;background:#0d1830}
+    .btn[aria-pressed="true"]{outline:2px solid var(--accent)}
+    .comments{padding:0 14px 14px}
+    .comment{border-top:1px dashed #263858;padding:10px 0;font-size:.92rem}
+    .comment small{color:var(--muted)}
+
+    
+    .pending{display:grid;gap:10px}
+    .pending .pitem{border:1px dashed #2a426b;padding:10px;border-radius:12px;background:#0b1425}
+    .status{font-size:.8rem;padding:4px 8px;border-radius:999px;border:1px solid #2a426b;color:#cde1ff}
+
+    .footnote{margin-top:10px;color:var(--muted);font-size:.85rem}
+    a{color:var(--accent)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Galeria Multimídia</h1>
+      <p class="sub">Coleção de <strong>fotos</strong>, <strong>vídeos</strong> e <strong>documentários</strong> sobre a vida marinha – com créditos aos fotógrafos e cineastas. Curta, comente e envie suas contribuições (com moderação).</p>
+    </div>
+  </header>
+
+  <main class="wrap" aria-live="polite">
+    <section class="panel" aria-label="Envio e moderação">
+      <form id="uploadForm" class="card" autocomplete="off">
+        <h2>Enviar mídia (passa por moderação)</h2>
+        <div class="row">
+          <div>
+            <label for="title">Título</label>
+            <input id="title" name="title" required placeholder="Ex.: Cardumes ao entardecer" />
+          </div>
+          <div>
+            <label for="author">Créditos / Autor</label>
+            <input id="author" name="author" required placeholder="Nome do(a) fotógrafo(a) ou cineasta" />
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <label for="type">Tipo</label>
+            <select id="type" name="type" required>
+              <option value="foto">Foto</option>
+              <option value="video">Vídeo</option>
+              <option value="documentario">Documentário</option>
+            </select>
+          </div>
+          <div>
+            <label for="url">URL da mídia</label>
+            <input id="url" name="url" required placeholder="Link direto da imagem ou do vídeo (MP4/WEBM ou YouTube)" />
+          </div>
+        </div>
+        <label for="description">Descrição (opcional)</label>
+        <textarea id="description" name="description" placeholder="Contexto, local, espécie…"></textarea>
+        <div class="actions">
+          <label><input type="checkbox" id="agree" required /> Confirmo que tenho direito de compartilhar esta mídia e forneci os devidos créditos.</label>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Enviar para moderação</button>
+          <span class="hint">Aprovaremos itens que respeitem os créditos e a temática do projeto.</span>
+        </div>
+        <p id="uploadMsg" class="footnote" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="card" id="moderatorPanel" aria-label="Painel do moderador">
+        <h2 style="display:flex;align-items:center;gap:10px;justify-content:space-between">Moderação
+          <label class="hint" style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="modToggle" /> Modo moderador</label>
+        </h2>
+        <div id="pendingList" class="pending" aria-live="polite">
+          <p class="hint">Ative o modo moderador para ver envios pendentes e aprovar/rejeitar.</p>
+        </div>
+        <p class="footnote">Dica: este é um protótipo client-side. Moderação/curtidas/comentários ficam salvos no seu navegador via <code>localStorage</code>.</p>
+      </aside>
+    </section>
+
+    <section style="margin-top:24px">
+      <h2 style="margin:0 0 10px">Galeria</h2>
+      <div id="gallery" class="grid" role="list"></div>
+    </section>
+  </main>
+
+  <template id="tpl-card">
+    <article class="item" role="listitem">
+      <div class="media" aria-label="Mídia">
+        <span class="badge" data-badge></span>
+        
+      </div>
+      <div class="content">
+        <div class="title" data-title></div>
+        <div class="credit" data-credit></div>
+        <p class="desc" data-desc></p>
+      </div>
+      <div class="toolbar">
+        <button class="btn" data-like aria-pressed="false" aria-label="Curtir">
+           <span data-likecount>0</span>
+        </button>
+        <button class="btn" data-toggle-comments aria-expanded="false" aria-controls>💬 Comentários</button>
+      </div>
+      <div class="comments" hidden>
+        <div class="comment-list"></div>
+        <form class="comment-form" autocomplete="off" style="margin-top:10px">
+          <div class="row">
+            <input name="name" required placeholder="Seu nome" />
+            <input name="text" required placeholder="Escreva um comentário" />
+          </div>
+          <div class="actions" style="margin-top:8px"><button class="primary">Publicar comentário</button></div>
+        </form>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    const KEY_ITEMS = 'ocean_gallery_items_v1';
+    const KEY_LIKES = 'ocean_gallery_likes_v1';
+    const KEY_COMMENTS = 'ocean_gallery_comments_v1';
+
+    const galleryEl = document.getElementById('gallery');
+    const tpl = document.getElementById('tpl-card');
+
+    const seed = [
+      { id: 'ex1', status:'approved', type:'foto', title:'Tartaruga-verde em águas rasas', author:'Lia Monteiro', url:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1200&auto=format&fit=crop', description:'Fotografia de uma tartaruga-verde (Chelonia mydas).', createdAt: Date.now()-86400000*8 },
+      { id: 'ex2', status:'approved', type:'video', title:'Cardumes no azul profundo', author:'Jonas Ribeiro', url:'https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4', description:'Vídeo curto ilustrativo (placeholder).', createdAt: Date.now()-86400000*3 },
+      { id: 'ex3', status:'approved', type:'documentario', title:'Corais: cidades submersas', author:'Canal Oceano', url:'https://www.youtube.com/embed/dQw4w9WgXcQ', description:'Documentário (exemplo com player do YouTube).', createdAt: Date.now()-86400000 }
+    ];
+
+    function load(key, fallback){
+      try{ return JSON.parse(localStorage.getItem(key)) ?? fallback }catch{ return fallback }
+    }
+    function save(key, val){ localStorage.setItem(key, JSON.stringify(val)) }
+
+    
+    const items = load(KEY_ITEMS, seed);
+    const likes = load(KEY_LIKES, {});
+    const comments = load(KEY_COMMENTS, {});
+
+    function badgeLabel(t){
+      return t==='foto' ? 'FOTO' : t==='video' ? 'VÍDEO' : 'DOCUMENTÁRIO';
+    }
+
+    function render(){
+      galleryEl.innerHTML = '';
+      items.filter(i=>i.status==='approved').sort((a,b)=>b.createdAt-a.createdAt).forEach(item => {
+        const node = tpl.content.cloneNode(true);
+        const art = node.querySelector('article');
+        art.dataset.id = item.id;
+        
+        const media = node.querySelector('.media');
+        media.querySelector('[data-badge]').textContent = badgeLabel(item.type);
+        if(item.type==='foto'){
+          const img = new Image(); img.alt = item.title; img.loading = 'lazy'; img.src = item.url; media.appendChild(img);
+        }else if(item.type==='video' && /\.mp4|\.webm/.test(item.url)){
+          const v = document.createElement('video'); v.src = item.url; v.controls = true; v.playsInline = true; media.appendChild(v);
+        }else{
+          const iframe = document.createElement('iframe'); iframe.src=item.url; iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; iframe.allowFullscreen=true; iframe.style.width='100%'; iframe.style.height='100%'; media.appendChild(iframe);
+        }
+        
+        node.querySelector('[data-title]').textContent = item.title;
+        node.querySelector('[data-credit]').textContent = `Créditos: ${item.author}`;
+        node.querySelector('[data-desc]').textContent = item.description || '';
+        
+        const likeBtn = node.querySelector('[data-like]');
+        const likeCountEl = node.querySelector('[data-likecount]');
+        likeCountEl.textContent = likes[item.id] || 0;
+        likeBtn.addEventListener('click', () => {
+          likes[item.id] = (likes[item.id]||0) + 1;
+          save(KEY_LIKES, likes);
+          likeCountEl.textContent = likes[item.id];
+          likeBtn.setAttribute('aria-pressed','true');
+        });
+        
+        const commentsWrap = node.querySelector('.comments');
+        const toggleBtn = node.querySelector('[data-toggle-comments]');
+        const list = node.querySelector('.comment-list');
+        const form = node.querySelector('.comment-form');
+        toggleBtn.addEventListener('click', ()=>{
+          const expanded = toggleBtn.getAttribute('aria-expanded')==='true';
+          toggleBtn.setAttribute('aria-expanded', String(!expanded));
+          commentsWrap.hidden = expanded;
+        });
+        (comments[item.id]||[]).forEach(c=> addCommentNode(list, c));
+        form.addEventListener('submit', (e)=>{
+          e.preventDefault();
+          const data = Object.fromEntries(new FormData(form).entries());
+          const c = { name: data.name.trim(), text: data.text.trim(), ts: Date.now() };
+          if(!c.name || !c.text) return;
+          comments[item.id] = [...(comments[item.id]||[]), c];
+          save(KEY_COMMENTS, comments);
+          addCommentNode(list, c);
+          form.reset();
+        })
+        galleryEl.appendChild(node);
+      })
+    }
+
+    function addCommentNode(list, c){
+      const el = document.createElement('div');
+      el.className = 'comment';
+      const d = new Date(c.ts);
+      el.innerHTML = `<div><strong>${escapeHtml(c.name)}</strong> <small>• ${d.toLocaleString()}</small></div><div>${escapeHtml(c.text)}</div>`;
+      list.appendChild(el);
+    }
+
+    function escapeHtml(str){
+      return str.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;','\'':'&#39;'}[m]))
+    }
+
+    document.getElementById('uploadForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      if(!document.getElementById('agree').checked) return;
+      const newItem = {
+        id: 'id_' + crypto.randomUUID(),
+        status: 'pending',
+        type: fd.get('type'),
+        title: fd.get('title').toString().trim(),
+        author: fd.get('author').toString().trim(),
+        url: fd.get('url').toString().trim(),
+        description: fd.get('description').toString().trim(),
+        createdAt: Date.now()
+      };
+      items.push(newItem); save(KEY_ITEMS, items);
+      document.getElementById('uploadMsg').textContent = '✅ Envio recebido! Entrará na galeria após aprovação.';
+      e.target.reset();
+      renderPending();
+    })
+
+ 
+    const modToggle = document.getElementById('modToggle');
+    const pendingList = document.getElementById('pendingList');
+    modToggle.addEventListener('change', renderPending);
+
+    function renderPending(){
+      pendingList.innerHTML = '';
+      if(!modToggle.checked){
+        pendingList.innerHTML = '<p class="hint">Ative o modo moderador para ver envios pendentes e aprovar/rejeitar.</p>';
+        return;
+      }
+      const pend = items.filter(i=>i.status==='pending').sort((a,b)=>b.createdAt-a.createdAt);
+      if(!pend.length){
+        pendingList.innerHTML = '<p class="hint">Nenhum item pendente no momento.</p>';
+        return;
+      }
+      pend.forEach(i=>{
+        const div = document.createElement('div');
+        div.className='pitem';
+        div.innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+          <div>
+            <div><strong>${escapeHtml(i.title)}</strong> <span class="status">PENDENTE</span></div>
+            <div class="hint">${badgeLabel(i.type)} • ${escapeHtml(i.author)}</div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="primary" aria-label="Aprovar">Aprovar</button>
+            <button class="ghost" aria-label="Rejeitar" style="border-color:#3a2a2a">Rejeitar</button>
+          </div>
+        </div>`;
+        const [approveBtn, rejectBtn] = div.querySelectorAll('button');
+        approveBtn.addEventListener('click',()=>{ i.status='approved'; save(KEY_ITEMS, items); render(); renderPending(); });
+        rejectBtn.addEventListener('click',()=>{ const idx=items.findIndex(x=>x.id===i.id); if(idx>-1){ items.splice(idx,1); save(KEY_ITEMS, items); } renderPending(); });
+        pendingList.appendChild(div);
+      })
+    }
+
+    
+    render();
+  </script>
+</body>
+</html>
